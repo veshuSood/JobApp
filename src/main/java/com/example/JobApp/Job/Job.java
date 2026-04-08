@@ -1,6 +1,13 @@
 package com.example.JobApp.Job;
 
+import jakarta.persistence.*;
+
+@Entity
+//@Table(name = "job_Table")
 public class Job {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
     private String description;
@@ -8,6 +15,8 @@ public class Job {
     private String maxSalary;
     private String location;
 
+    public Job() {
+    }
 
     public String getDescription() {
         return description;
