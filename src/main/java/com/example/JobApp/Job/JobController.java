@@ -1,5 +1,6 @@
 package com.example.JobApp.Job;
 
+import com.example.JobApp.Company.Company;
 import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -26,6 +27,7 @@ public class JobController {
     @PostMapping("")
     public String createJob(@RequestBody Job job) {
         jobService.createJob(job);
+
         return "Job added successfully";
     }
     @GetMapping("/{id}")

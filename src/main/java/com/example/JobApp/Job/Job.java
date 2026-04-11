@@ -1,5 +1,6 @@
 package com.example.JobApp.Job;
 
+import com.example.JobApp.Company.Company;
 import jakarta.persistence.*;
 
 @Entity
@@ -15,7 +16,18 @@ public class Job {
     private String maxSalary;
     private String location;
 
+    @ManyToOne
+    private Company company;
+
     public Job() {
+    }
+
+    public Company getCompany() {
+        return company;
+    }
+
+    public void setCompany(Company company) {
+        this.company = company;
     }
 
     public String getDescription() {
